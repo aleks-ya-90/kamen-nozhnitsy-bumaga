@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c43f5"><title>Камень, ножницы, бумага</title>
+<style>
+:root{--ink:#241b45;--muted:#766d92;--purple:#7048f5;--pink:#ff5ca8;--yellow:#ffd84d;--mint:#5ce1c0;--paper:#fff;--bg:#f5f1ff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-rounded,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 5%,#ffe2f0 0,transparent 26%),radial-gradient(circle at 92% 10%,#e1dcff 0,transparent 30%),var(--bg);min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:22px 16px 48px}.top{text-align:center;margin:10px auto 22px}.logo{font-size:clamp(40px,10vw,66px);filter:drop-shadow(0 7px 0 #e2d9ff);letter-spacing:7px}.eyebrow{font-size:12px;font-weight:900;letter-spacing:2px;color:var(--purple);text-transform:uppercase}.top h1{font-size:clamp(25px,6vw,38px);line-height:1.05;margin:8px 0}.top p{margin:8px 0;color:var(--muted)}
+.card{background:#ffffffed;border:1px solid #e8e0ff;border-radius:25px;padding:20px;box-shadow:0 12px 35px #44308012;margin:14px 0}.hidden{display:none!important}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin:0 0 7px}input{width:100%;border:2px solid #e9e2fb;border-radius:14px;padding:14px;font:inherit;color:var(--ink);outline:none;background:#fff}input:focus{border-color:var(--purple)}button{border:0;border-radius:15px;padding:14px 17px;font:inherit;font-weight:900;cursor:pointer;transition:.15s;touch-action:manipulation}button:active{transform:scale(.97)}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:linear-gradient(135deg,var(--purple),#9b5bfa);color:white;box-shadow:0 7px 0 #5030c3}.secondary{background:#eee9ff;color:var(--purple)}.pink{background:linear-gradient(135deg,#ff5ca8,#ff8b85);color:white;box-shadow:0 6px 0 #d94b8c}.full{width:100%;margin-top:12px}.or{text-align:center;color:#aaa0bd;font-size:12px;font-weight:900;margin:14px}.tiny{font-size:12px;color:var(--muted);line-height:1.5}.code{font-size:28px;font-weight:1000;letter-spacing:7px;color:var(--purple);text-align:center;padding:10px}.players{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.player{background:#f7f4ff;border:2px solid #eee8ff;border-radius:17px;padding:12px 8px;text-align:center;min-width:0}.player.me{border-color:var(--purple);background:#f0ebff}.avatar{font-size:27px}.pname{font-weight:900;font-size:13px;overflow-wrap:anywhere;margin:5px 0}.score{font-size:23px;font-weight:1000;color:var(--purple)}.status{font-size:11px;color:var(--muted);font-weight:800}.roundline{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{border-radius:99px;padding:7px 11px;background:#fff2c2;color:#8a6500;font-size:12px;font-weight:900}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.choice{background:white;border:2px solid #e9e2fb;border-radius:20px;padding:16px 5px;box-shadow:0 5px 0 #e9e2fb;color:var(--ink)}.choice .emoji{display:block;font-size:42px;margin-bottom:7px}.choice.selected{border-color:var(--purple);background:#f0ebff;box-shadow:0 5px 0 #c5b5ff}.choice span:last-child{font-size:12px}.notice{background:#fff5ce;border:1px solid #ffe38a;color:#765500;border-radius:14px;padding:12px;font-weight:800;font-size:13px;margin:12px 0}.result{background:linear-gradient(135deg,#f4efff,#fff0f7);border-radius:18px;padding:16px;text-align:center}.result h2{margin:3px 0 8px}.reveal{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.revealitem{background:#fff;border-radius:14px;padding:10px;min-width:85px}.revealitem b{display:block;font-size:30px}.sectiontitle{font-size:18px;margin:0 0 12px}.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1;padding:11px 8px;font-size:13px}.table{width:100%;border-collapse:collapse;font-size:13px}.table td{padding:10px 6px;border-bottom:1px solid #eee9f7}.table td:last-child{text-align:right;font-weight:900}.empty{text-align:center;color:var(--muted);padding:16px;font-size:13px}.footer{text-align:center;color:#9a91ae;font-size:11px;margin-top:24px}
+@media(max-width:420px){.card{padding:16px}.players{gap:6px}.player{padding:10px 4px}.choices{gap:6px}.choice{padding:13px 3px}.choice .emoji{font-size:36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo">✊ ✌️ 🖐</div><div class="eyebrow">игра для троих</div><h1>Камень, ножницы,<br>бумага!</h1><p>Три игрока. Один победитель. До трёх очков! 🎉</p></header>
+<section id="home" class="card">
+  <div class="row"><div><label for="nickname">ТВОЙ НИКНЕЙМ</label><input id="nickname" maxlength="18" placeholder="Например, Саша"></div></div>
+  <button id="create" class="primary full">✨ Создать комнату</button>
+  <div class="or">ИЛИ ПРИСОЕДИНИТЬСЯ</div>
+  <div class="row"><div><label for="roomcode">КОД КОМНАТЫ</label><input id="roomcode" maxlength="6" placeholder="ABC123" autocapitalize="characters"></div><div style="display:flex;align-items:end"><button id="join" class="secondary" style="width:100%">Войти 🚀</button></div></div>
+  <p class="tiny">Создай комнату и отправь её код двум друзьям в MAX. Когда соберутся все трое, игра начнётся автоматически.</p>
+  <div id="homeError" class="notice hidden"></div>
+</section>
+<section id="game" class="hidden">
+  <div class="card">
+    <div class="roundline"><span class="pill" id="phaseLabel">ОЖИДАНИЕ ИГРОКОВ</span><span class="tiny">Комната <b id="roomLabel"></b></span></div>
+    <div id="invite" class="hidden"><p style="text-align:center;margin:14px 0 0">Отправь друзьям код комнаты:</p><div class="code" id="inviteCode"></div><button id="copy" class="secondary full">📋 Скопировать код</button></div>
+    <div class="players" id="players"></div>
+    <div id="playArea" class="hidden">
+      <div class="roundline"><h3 style="margin:4px 0">Раунд <span id="roundNo">1</span></h3><span class="tiny">Первым до 3 очков 🏆</span></div>
+      <p id="prompt" style="text-align:center;font-weight:900">Выбирай свой ход!</p>
+      <div class="choices">
+        <button class="choice" data-choice="rock"><span class="emoji">✊</span><span>Камень</span></button>
+        <button class="choice" data-choice="scissors"><span class="emoji">✌️</span><span>Ножницы</span></button>
+        <button class="choice" data-choice="paper"><span class="emoji">🖐</span><span>Бумага</span></button>
+      </div>
+      <div id="waiting" class="notice hidden"></div>
+      <div id="roundResult" class="result hidden"></div>
+      <button id="continue" class="primary full hidden">Следующий раунд ➜</button>
+      <div id="rematchBox" class="hidden"><button id="rematch" class="pink full">🔁 Сыграть ещё раз</button><p id="rematchStatus" class="tiny" style="text-align:center"></p></div>
+    </div>
+    <div id="waitPlayers" class="notice">Нужно собрать троих игроков. Ждём друзей…</div>
+  </div>
+  <div class="tabs"><button class="secondary" id="showRating">🏆 Рейтинг</button><button class="secondary" id="showHistory">📜 История матчей</button></div>
+  <div class="card" id="statsCard"><h3 class="sectiontitle" id="statsTitle">🏆 Общий рейтинг</h3><div id="statsContent" class="empty">Загружаем статистику…</div></div>
+</section>
+<div class="footer">Сделано для весёлой компании 💜</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const emojis = {rock:"✊",scissors:"✌️",paper:"🖐"};
+const labels = {rock:"Камень",scissors:"Ножницы",paper:"Бумага"};
+let ws, state=null, playerId=localStorage.getItem("knb_player_id")||crypto.randomUUID(), currentCode="", myChoice=null, statsMode="rating";
+localStorage.setItem("knb_player_id",playerId);
+function showError(msg){$("homeError").textContent=msg;$("homeError").classList.remove("hidden");}
+function connect(action){
+  $("homeError").classList.add("hidden");
+  const name=$("nickname").value.trim()||"Игрок";
+  if(action==="join" && $("roomcode").value.trim().length!==6){showError("Введи шестизначный код комнаты.");return;}
+  const protocol=location.protocol==="https:"?"wss:":"ws:";
+  ws=new WebSocket(`${protocol}//${location.host}`);
+  ws.onopen=()=>ws.send(JSON.stringify({type:action,name,playerId,code:$("roomcode").value.trim().toUpperCase()}));
+  ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type==="error"){showError(m.message);return;}if(m.type==="joined"){currentCode=m.code;localStorage.setItem("knb_last_room",currentCode);$("home").classList.add("hidden");$("game").classList.remove("hidden");$("roomLabel").textContent=currentCode;$("inviteCode").textContent=currentCode;$("invite").classList.remove("hidden");loadStats();}if(m.type==="state"){state=m.state;render();}if(m.type==="notice"){toast(m.message);}};
+  ws.onclose=()=>{if(!$("game").classList.contains("hidden"))toast("Связь прервалась. Обнови страницу, чтобы переподключиться.");};
+  ws.onerror=()=>showError("Не удалось подключиться к серверу. Попробуй ещё раз.");
+}
+$("create").onclick=()=>connect("create");
+$("join").onclick=()=>connect("join");
+$("roomcode").addEventListener("input",e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6));
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(currentCode);toast("Код скопирован! Отправь его друзьям.");}catch{toast("Код комнаты: "+currentCode);}};
+function toast(msg){const el=document.createElement("div");el.className="notice";el.textContent=msg;$("game").prepend(el);setTimeout(()=>el.remove(),3200);}
+function render(){
+ if(!state)return;
+ $("phaseLabel").textContent=state.phase==="waiting"?"ЖДЁМ ИГРОКОВ":state.phase==="playing"?"ИДЁТ ИГРА":state.phase==="result"?"ИТОГ РАУНДА":"МАТЧ ЗАВЕРШЁН";
+ $("waitPlayers").classList.toggle("hidden",state.phase!=="waiting");
+ $("playArea").classList.toggle("hidden",state.phase==="waiting");
+ $("roundNo").textContent=state.round;
+ $("players").innerHTML=state.players.map((p,i)=>`<div class="player ${p.id===playerId?"me":""}"><div class="avatar">${["🦊","🐼","🐸"][i]}</div><div class="pname">${escapeHtml(p.name)}${p.id===playerId?" (ты)":""}</div><div class="score">${p.score}</div><div class="status">${p.connected?(p.hasChosen&&state.phase==="playing"?"Выбрал ход ✓":"На месте ✓"):"Не в сети"}</div></div>`).join("");
+ $("invite").classList.toggle("hidden",state.phase!=="waiting");
+ const isPlaying=state.phase==="playing";
+ document.querySelectorAll(".choice").forEach(b=>{b.disabled=!isPlaying||!!state.myChoice;b.classList.toggle("selected",state.myChoice===b.dataset.choice);});
+ $("prompt").textContent=state.myChoice?"Твой выбор принят! Ждём остальных…":"Твой ход! Выбирай секретно 👀";
+ $("waiting").classList.toggle("hidden",!isPlaying||!state.myChoice);
+ $("waiting").textContent="Ты выбрал. Осталось дождаться остальных игроков.";
+ $("roundResult").classList.toggle("hidden",!["result","finished"].includes(state.phase));
+ $("continue").classList.toggle("hidden",state.phase!=="result");
+ $("rematchBox").classList.toggle("hidden",state.phase!=="finished");
+ if(state.phase==="result"||state.phase==="finished"){
+   const r=state.result;
+   const winners=r.winners.length?r.winners.map(w=>escapeHtml(w.name)).join(" и "):"Ничья";
+   $("roundResult").innerHTML=`<h2>${r.winners.length?"🎉 "+winners+"!":"🤝 Ничья!"}</h2><p>${escapeHtml(r.reason)}</p><div class="reveal">${r.choices.map(c=>`<div class="revealitem"><b>${emojis[c.choice]}</b>${escapeHtml(c.name)}<br><small>${labels[c.choice]}</small></div>`).join("")}</div>${state.phase==="finished"?`<h2 style="margin-top:15px">🏆 Матч завершён!</h2>`:""}`;
+ }
+ $("rematchStatus").textContent=`Согласились начать новый матч: ${state.rematchVotes}/3`;
+}
+document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{if(ws?.readyState===1)ws.send(JSON.stringify({type:"pick",choice:b.dataset.choice}));});
+$("continue").onclick=()=>ws?.send(JSON.stringify({type:"continue"}));
+$("rematch").onclick=()=>ws?.send(JSON.stringify({type:"rematch"}));
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadStats(){try{const r=await fetch("/api/leaderboard");const data=await r.json();renderStats(data);}catch{$("statsContent").textContent="Статистика пока недоступна.";}}
+function renderStats(data){
+ const list=data.leaderboard||[];
+ if(statsMode==="rating"){
+  $("statsTitle").textContent="🏆 Общий рейтинг";
+  $("statsContent").innerHTML=list.length?`<table class="table">${list.map((p,i)=>`<tr><td>${["🥇","🥈","🥉"][i]||"⭐"} ${escapeHtml(p.name)}</td><td>${p.wins} побед · ${p.roundWins} очков</td></tr>`).join("")}</table>`:'<div class="empty">Пока нет завершённых матчей. Сыграйте первую партию!</div>';
+ }else{
+  $("statsTitle").textContent="📜 История матчей";
+  $("statsContent").innerHTML=data.history?.length?data.history.map(m=>`<div style="padding:10px 0;border-bottom:1px solid #eee9f7"><b>${m.winners.map(escapeHtml).join(", ")||"Ничья"}</b><div class="tiny">${new Date(m.date).toLocaleString("ru-RU")} · ${m.players.map(p=>escapeHtml(p.name)+" "+p.score).join(" / ")}</div></div>`).join(""):'<div class="empty">Завершённых матчей пока нет.</div>';
+ }
+}
+$("showRating").onclick=()=>{statsMode="rating";loadStats();};
+$("showHistory").onclick=()=>{statsMode="history";loadStats();};
+</script>
+</body></html>
